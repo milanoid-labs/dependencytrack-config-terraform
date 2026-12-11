@@ -19,9 +19,10 @@ resource "dependencytrack_extension_config" "osv" {
     dataUrl                     = "https://storage.googleapis.com/osv-vulnerabilities"
     incrementalMirroringEnabled = true
     aliasSyncEnabled            = true
-    # The defaults plus Debian (the base of the linkding image) and Alpine (the base of the
-    # devops-study-app images). Names as in
+    # The defaults plus the bases of the images our CI builds: Alpine (devops-study-app,
+    # home-dashboard), Debian (the distroless kubevirt-scaleset scaler) and Ubuntu
+    # (homelab-runner, homelab-runner-vm). Names as in
     # https://ossf.github.io/osv-schema/#defined-ecosystems.
-    ecosystems = ["Alpine", "Debian", "Go", "Maven", "npm", "NuGet", "PyPI"]
+    ecosystems = ["Alpine", "Debian", "Go", "Maven", "npm", "NuGet", "PyPI", "Ubuntu"]
   })
 }

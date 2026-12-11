@@ -9,17 +9,6 @@
 # "<image> <tag>", under a version-less parent named after the repo. Only the stable
 # parents are managed here, so a release needs no tofu PR.
 
-# linkding as homelab-cluster runs it (apps/base/linkding/deployment.yaml). Bump the
-# version together with the image tag there, then upload the new image's SBOM.
-resource "dependencytrack_project" "linkding" {
-  name        = "linkding"
-  version     = "1.47.0"
-  classifier  = "CONTAINER"
-  description = "Bookmark manager, sissbruecker/linkding container image (homelab-cluster)"
-  # purl is left out on purpose: each SBOM upload sets it from the BOM's metadata (the
-  # image digest), so managing it here would only fight the upload.
-}
-
 # Parent of the per-release projects (study-app-api <version>, study-app-web <version>)
 # that devops-study-app's CI creates on each release. Version-less on purpose.
 resource "dependencytrack_project" "devops_study_app" {
