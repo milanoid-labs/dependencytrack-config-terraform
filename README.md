@@ -14,7 +14,7 @@ is left alone.
 
 | File | Manages |
 |---|---|
-| `teams.tf` | The teams DependencyTrack seeds on first start (`Administrators`, `Automation`, `Portfolio Managers`) and their permissions |
+| `teams.tf` | The teams DependencyTrack seeds on first start (`Administrators`, `Automation`, `Portfolio Managers`) and their permissions, plus a `Read Only` team (view portfolio, vulnerabilities and policy violations) |
 | `projects.tf` | Parent projects, one per repo whose CI builds images (`devops-study-app`, `homelab-cluster`, `home-dashboard`, `kubevirt-scaleset`). CI uploads each image's SBOM before pushing it and creates the per-release projects under the parent |
 | `vuln_sources.tf` | Vulnerability data sources beyond the default NVD (OSV) |
 | `settings.tf` | Config properties set on purpose (`base.url`, telemetry off) |
