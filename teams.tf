@@ -94,3 +94,19 @@ resource "dependencytrack_team_permissions" "portfolio_managers" {
     "VIEW_PORTFOLIO",
   ]
 }
+
+# Read-only access to findings, for reviewing results outside the UI (e.g. an
+# assistant or a report script reading the API). Can't upload, change or audit
+# anything. Its API key is made by hand in DT, like the others.
+resource "dependencytrack_team" "read_only" {
+  name = "Read Only"
+}
+
+resource "dependencytrack_team_permissions" "read_only" {
+  team = dependencytrack_team.read_only.id
+  permissions = [
+    "VIEW_POLICY_VIOLATION",
+    "VIEW_PORTFOLIO",
+    "VIEW_VULNERABILITY",
+  ]
+}
